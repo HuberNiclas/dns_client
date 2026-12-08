@@ -6,15 +6,21 @@ if(CMAKE_COMPILER_IS_GNUCC OR CMAKE_C_COMPILER_ID MATCHES "Clang")
     add_compile_options(-Wall -Wextra -Wpedantic -g)
 endif()
 
-add_executable(dnsnsget)
+add_library(dns_parser STATIC
+    lib/dns/dns.c
+)
 
-target_sources(dnsnsget PRIVATE 
+target_include_directories(dns_parser PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/lib/dns
+)
+
+add_executable(dnsnsget
     src/main.c
-    src/dns.c
     src/dnsnsget.c
 )
 
-target_include_directories(dnsnsget PRIVATE 
+target_include_directories(dnsnsget PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/include
-    ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
+
+target_link_libraries(dnsnsget PRIVATE dns_parser)
