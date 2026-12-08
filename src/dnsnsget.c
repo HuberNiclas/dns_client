@@ -167,10 +167,10 @@ int dnsnsget(const char *hostname, const char *nameserver)
     size_t packet_len = 0;
     uint16_t id;
 
-    if (generate_transaction_id(&id) != 0)
+    if (hostname == NULL || nameserver == NULL)
         return EXIT_FAILURE;
 
-    if (hostname == NULL || nameserver == NULL)
+    if (generate_transaction_id(&id) != 0)
         return EXIT_FAILURE;
 
     struct addrinfo hints = {0};
@@ -193,7 +193,6 @@ int dnsnsget(const char *hostname, const char *nameserver)
         return EXIT_FAILURE;
     }
 
-    /* A connected UDP socket accepts packets only from the nameserver. */
     if (connect(sockfd, server->ai_addr, server->ai_addrlen) == -1)
     {
         perror("connect");
